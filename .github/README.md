@@ -1,5 +1,5 @@
 <div align="center">
-    <h1> Cloak </h1>
+    <h1> Clock </h1>
     <h4> Minimalistic, clean and modern clock app written in python with gtk library</h4>
 </div>
 </div>
