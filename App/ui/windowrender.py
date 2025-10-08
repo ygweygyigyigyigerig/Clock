@@ -1,10 +1,10 @@
-from gi.repository import Gtk
+from gi.repository import Gtk, Gdk
 
 class MainWindow(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app)
         self.set_title("My GTK App")
-
+        self.load_css()
         # Example: Add a sidebar widget
         from .sidebar import Sidebar
         sidebar = Sidebar()
@@ -15,8 +15,17 @@ class MainWindow(Gtk.ApplicationWindow):
 
         btn = Gtk.Button(label="Main Button")
         btn.set_can_shrink(True)
-        btn.set_size_request(100, 50) 
         box.append(btn)
-
+        
         self.set_child(box)
+
+    def load_css(self):
+        css_provider = Gtk.CssProvider()
+        css_provider.load_from_path("style.css")
+        
+        Gtk.StyleContext.add_provider_for_display(
+            Gdk.Display.get_default(),
+            css_provider,
+            Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+        )
 
