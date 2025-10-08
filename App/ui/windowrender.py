@@ -14,6 +14,8 @@ class MainWindow(Gtk.ApplicationWindow):
         box.append(sidebar)
 
         btn = Gtk.Button(label="Main Button")
+        btn.set_can_shrink(True)
+        btn.set_size_request(100, 50) 
         box.append(btn)
 
         self.set_child(box)
