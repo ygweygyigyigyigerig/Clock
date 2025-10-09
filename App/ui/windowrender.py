@@ -1,3 +1,4 @@
+import os
 from gi.repository import Gtk, Gdk
 
 class MainWindow(Gtk.ApplicationWindow):
@@ -21,7 +22,9 @@ class MainWindow(Gtk.ApplicationWindow):
 
     def load_css(self):
         css_provider = Gtk.CssProvider()
-        css_provider.load_from_path("style.css")
+        css_path = os.path.join(os.path.dirname(__file__), 'style.css')
+    
+        css_provider.load_from_path(css_path) 
         
         Gtk.StyleContext.add_provider_for_display(
             Gdk.Display.get_default(),
